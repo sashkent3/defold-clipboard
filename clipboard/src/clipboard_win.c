@@ -26,7 +26,8 @@ void clipboard_to_clipboard(const char* text) {
 }
 
 const char* clipboard_from_clipboard() {
-	CStringA strData;
+	static CStringA strData; // Lua copies the text after this function has returned
+	strData.Empty();
 
 	if (OpenClipboard(NULL)) {
 		HANDLE hClipboardData = GetClipboardData(CF_TEXT);
